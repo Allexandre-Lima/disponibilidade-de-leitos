@@ -9,7 +9,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
  */
 export default function Logo({ src, sigla, nome }: { src: string; sigla: string; nome: string }) {
   const [ok, setOk] = useState(false);
-  const url = `${base}/${src}`;
+  const url = base ? `${base}/${src}` : src;
   useEffect(() => {
     const img = new Image();
     img.onload = () => setOk(img.naturalWidth > 0);
