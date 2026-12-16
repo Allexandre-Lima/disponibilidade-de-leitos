@@ -1,0 +1,92 @@
+[
+ {
+  "oque": "Painel único de bloqueios",
+  "porque": "Insight 6 e GAPS 3, 4 e 8: status do leito diferente entre as equipes",
+  "onde": "Aplicação compartilhada por NIR, manutenção e higiene",
+  "quem": "Coordenação de manutenção com o NIR",
+  "quando": "Até 31/01/2027",
+  "como": "Uma linha por leito com OS, motivo, horários de pedido, bloqueio, prazo e liberação, status e responsável. O WhatsApp fica só para avisos.",
+  "quanto": "Desenvolvimento da aplicação (a definir)"
+ },
+ {
+  "oque": "Vistoria e prazo firme após o bloqueio",
+  "porque": "Insight 2 e GAP 1: 5 de 12 prazos vencidos",
+  "onde": "Leito bloqueado",
+  "quem": "Supervisão de manutenção",
+  "quando": "A partir de 05/01/2027",
+  "como": "Vistoria em até 4 h (UTI) ou 8 h (internação), com data e hora de entrega. Revisão de prazo avisada antes do vencimento. Meta: 80% no prazo.",
+  "quanto": "Sem custo extra"
+ },
+ {
+  "oque": "Protocolo de liberação com evidência",
+  "porque": "Insight 5 e GAPS 2 e 3",
+  "onde": "Leito liberado",
+  "quem": "Técnico responsável e supervisão de manutenção",
+  "quando": "A partir de 05/01/2027",
+  "como": "Checklist: serviços feitos, causa tratada (sim ou não), pendências e foto. Conferência com a enfermeira do setor antes de destinar paciente. Meta: 100% de registro completo.",
+  "quanto": "Cerca de 10 min por liberação"
+ },
+ {
+  "oque": "Fila própria e prioridade para a UTI",
+  "porque": "Insights 1 e 4",
+  "onde": "UTIs 1, 2 e 4",
+  "quem": "Coordenação de manutenção e coordenação das UTIs",
+  "quando": "A partir de 05/01/2027",
+  "como": "Equipe acionada no ato do bloqueio, reformas longas divididas em etapas e entrega planejada antes do mapa cirúrgico.",
+  "quanto": "Sem custo extra (remanejamento de equipe)"
+ },
+ {
+  "oque": "Agenda semanal de bloqueios eletivos",
+  "porque": "Insight 3 e GAPS 5 e 6",
+  "onde": "Reunião semanal NIR e manutenção",
+  "quem": "Coordenação do NIR e coordenação de manutenção",
+  "quando": "Semanal, a partir de 06/01/2027",
+  "como": "Fila única por prioridade: 1) Vigilância Sanitária e segurança (gases, pressão negativa); 2) infraestrutura; 3) acabamento. Cota de leitos por semana nos dias de menor ocupação.",
+  "quanto": "30 min por semana"
+ },
+ {
+  "oque": "Material confirmado antes do bloqueio",
+  "porque": "Insight 7 e GAP 7",
+  "onde": "Planejamento de manutenção e suprimentos",
+  "quem": "Planejamento de manutenção e suprimentos do hospital",
+  "quando": "Até 31/01/2027",
+  "como": "Bloqueio programado só com material separado. Estoque mínimo ou compra antecipada de peças de pressão negativa e gases.",
+  "quanto": "Custo das peças a orçar"
+ },
+ {
+  "oque": "Intervenção só com bloqueio confirmado",
+  "porque": "GAP 8: 805, 519 e 615",
+  "onde": "Todos os leitos",
+  "quem": "Técnicos de manutenção e central de monitoramento",
+  "quando": "Até 22/12/2026",
+  "como": "Diálogo de segurança com as equipes. Técnico confirma o bloqueio com o NIR antes de entrar no leito.",
+  "quanto": "Sem custo extra"
+ },
+ {
+  "oque": "Identificação padrão do leito",
+  "porque": "GAP 9",
+  "onde": "Todo pedido de bloqueio",
+  "quem": "Todos que pedem ou confirmam bloqueio",
+  "quando": "Imediato",
+  "como": "Formato fixo: setor + leito ou box + OS + motivo; quem confirma repete a identificação.",
+  "quanto": "Sem custo"
+ },
+ {
+  "oque": "Análise das reincidências",
+  "porque": "GAP 10: 506, 805 e 823",
+  "onde": "Engenharia de manutenção",
+  "quem": "Engenharia e coordenação de manutenção",
+  "quando": "Até 31/01/2027",
+  "como": "Análise de causa (5 porquês) de cada reincidência em até 30 dias, com garantia do serviço.",
+  "quanto": "Horas de engenharia"
+ },
+ {
+  "oque": "Indicadores mensais de disponibilidade",
+  "porque": "Acompanhar a evolução deste plano",
+  "onde": "Reunião mensal com o cliente",
+  "quem": "Coordenação de manutenção",
+  "quando": "Mensal, a partir de jan/2027",
+  "como": "Horas indisponíveis (total, UTI e além do prazo), % no prazo, espera até bloquear, % registro completo e reincidências.",
+  "quanto": "Sem custo extra"
+ }
+]

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 140" role="img" aria-label="Veman engenharia e manutenção">
+  <style>.t{fill:#003E4B}@media (prefers-color-scheme:dark){.t{fill:#e6f3f5}}</style>
+  <path d="M6 70L70 6l64 64h-32L70 38 38 70z" fill="#24A6AD"/>
+  <path d="M6 70l64 64 64-64h-32L70 102 38 70z" fill="#ED6D40"/>
+  <path d="M6 70h32l-16 16z" fill="#2B8C96"/>
+  <path d="M134 70h-32l16 16z" fill="#A85837"/>
+  <text class="t" x="156" y="86" font-family="'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="78" font-weight="500" letter-spacing="1">veman</text>
+  <text class="t" x="158" y="124" font-family="'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" letter-spacing="0.5">engenharia e manutenção</text>
+</svg>

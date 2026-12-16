@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "gap": "Prazo dado antes do diagnóstico",
+  "ocorrencias": 5,
+  "evidencia": "5 dos 12 bloqueios com prazo e horários registrados passaram do limite, somando 151,5 h. Três deles são da UTI (Box 10, Box 18 e Box 09). No UTI 4 Box 10 o prazo só foi informado 4 dias depois do bloqueio.",
+  "impacto": "Planejamento de altas e do mapa cirúrgico sem data confiável (13 reservas de UTI em 01/12)."
+ },
+ {
+  "n": 2,
+  "gap": "Registro de entrega incompleto",
+  "ocorrencias": 8,
+  "evidencia": "3 entregas sem descrição de serviço (UTI 1 Box 14, UTI 1 Box 16, 601) e 5 com descrição que não cobre todo o motivo (708, 917-1, 917-2, UTI 1 Box 18, UTI 4 Box 10). No UTI 4 Box 10 o reparo de gases medicinais não aparece no relato.",
+  "impacto": "Sem evidência, o serviço feito não pode ser comprovado ao cliente nem auditado."
+ },
+ {
+  "n": 3,
+  "gap": "Liberação não comunicada ou antes do término",
+  "ocorrencias": 2,
+  "evidencia": "UTI 1 Box 16 voltou a uso sem aviso no grupo (descoberto ocupado em 23/11). O 917 foi liberado às 10:43 e às 13:41 a manutenção pediu complemento, com paciente já destinado.",
+  "impacto": "Status do leito diferente entre manutenção, NIR e higiene."
+ },
+ {
+  "n": 4,
+  "gap": "Cobrança de previsão pelo NIR",
+  "ocorrencias": 15,
+  "evidencia": "Ao menos 15 mensagens do NIR pedindo previsão ou retorno, como no 509, 508, 518, 708, UTI 4 Box 10, 601 e UTI 1 Box 18.",
+  "impacto": "Retrabalho de comunicação dos dois lados."
+ },
+ {
+  "n": 5,
+  "gap": "Espera longa para bloqueios programados",
+  "ocorrencias": 9,
+  "evidencia": "Programados esperaram em média 218,6 h (9 dias) do pedido ao bloqueio; corretivos urgentes, 6,7 h. UTI 2 Box 09 esperou 586,8 h; o 917 vinha de pedido de maio. O NIR recusou ou adiou bloqueios por superlotação 9 vezes.",
+  "impacto": "Demanda reprimida e risco de o problema evoluir para corretiva."
+ },
+ {
+  "n": 6,
+  "gap": "Pressão negativa pendente",
+  "ocorrencias": 9,
+  "evidencia": "Revisão da pressão negativa cobrada 9 vezes desde 05/11. UTI 2 Box 11 terminou o mês sem bloqueio. Boxes 9 e 11 restritos a pacientes sem aerossóis desde 12/11.",
+  "impacto": "Não conformidade normativa nos leitos de isolamento."
+ },
+ {
+  "n": 7,
+  "gap": "Peça crítica sem disponibilidade",
+  "ocorrencias": 2,
+  "evidencia": "UTI 2 Box 09: 112 h de bloqueio sem concluir a pressão negativa, por peça feita sob medida. Azulejos do 601 pendentes desde 04/09 por falta de material.",
+  "impacto": "Bloqueio que não atinge o objetivo principal."
+ },
+ {
+  "n": 8,
+  "gap": "Intervenção sem bloqueio e bloqueio sem demanda",
+  "ocorrencias": 4,
+  "evidencia": "Manutenção em leito sem bloqueio no 805 (12/11), 519 (16/11) e 615 (17/11), com paciente a caminho. Em sentido inverso, o 708 ficou 15,7 h bloqueado por engano em 29/11.",
+  "impacto": "Exposição do paciente e horas de leito perdidas sem motivo."
+ },
+ {
+  "n": 9,
+  "gap": "Identificação do leito divergente",
+  "ocorrencias": 3,
+  "evidencia": "UTI 4 Box 6 informado no lugar do Box 10; UTI 1 Box 13 e Box 14 confundidos; 506 com data de bloqueio citada como 08/10.",
+  "impacto": "Risco de bloquear ou intervir no leito errado."
+ },
+ {
+  "n": 10,
+  "gap": "Reincidência após o serviço",
+  "ocorrencias": 3,
+  "evidencia": "506 com suspeita de novo vazamento para o refeitório em 13/11; cortina do 805 de novo pendente após ajuste em 12/11; 823 com entupimento que voltou antes do bloqueio.",
+  "impacto": "Novo bloqueio pelo mesmo motivo."
+ }
+]
