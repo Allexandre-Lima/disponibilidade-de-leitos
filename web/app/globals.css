@@ -146,3 +146,10 @@ footer { color: var(--fg-3); font-size: 12px; border-top: 1px solid var(--line);
 .hbar .hv { font-variant-numeric: tabular-nums; color: var(--fg-2); }
 .tag { margin: 0 4px 4px 0; }
 .nota { margin-top: 12px; font-size: 12.5px; }
+/* Hover só com mouse: leve elevação, 200 ms ease-out (Emil). */
+.pronto .tile, .pronto .ins { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .pronto .tile:hover, .pronto .ins:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+  .hbar:hover .ht i { filter: brightness(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .tile, .ins { transition: box-shadow 200ms ease, border-color 200ms ease; } .tile:hover, .ins:hover { transform: none; } }

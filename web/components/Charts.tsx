@@ -72,8 +72,10 @@ export function Gantt({ dados }: { dados: Bloqueio[] }) {
             <g key={b.n} tabIndex={0} onPointerMove={on} onPointerLeave={tip.esconder} onFocus={on} onBlur={tip.esconder} style={{ outline: 'none' }}>
               <rect x={0} y={yy - 4} width={w} height={bh + 8} fill="transparent" />
               <text x={m.l - 10} y={yy + bh / 2 + 4} textAnchor="end" className="lbl">{b.leito}</text>
-              <path d={barraH(x(a), yy, corte - x(a) - (exc ? 1 : 0), bh, exc ? 0 : 4)} fill={indevido ? COR.muted : COR.base} />
-              {exc && <path d={barraH(corte + 1, yy, x(z) - corte - 1, bh, 4)} fill={COR.exc} />}
+              <g data-bar>
+                <path d={barraH(x(a), yy, corte - x(a) - (exc ? 1 : 0), bh, exc ? 0 : 4)} fill={indevido ? COR.muted : COR.base} />
+                {exc && <path d={barraH(corte + 1, yy, x(z) - corte - 1, bh, 4)} fill={COR.exc} />}
+              </g>
             </g>
           );
         })}
@@ -107,7 +109,7 @@ export function Simultaneos({ serie, pico }: { serie: { dia: string; data: Date;
           return (
             <g key={s.dia} tabIndex={0} onPointerMove={on} onPointerLeave={tip.esconder} onFocus={on} onBlur={tip.esconder} style={{ outline: 'none' }}>
               <rect x={x(s.dia)! - 1} y={m.t} width={x.bandwidth() + 2} height={h - m.b - m.t} fill="transparent" />
-              <path d={barraV(x(s.dia)!, y(s.leitos), x.bandwidth(), y(0) - y(s.leitos), 4)} fill={s.leitos === pico ? COR.base : 'var(--accent)'} opacity={s.leitos === pico ? 1 : 0.55} />
+              <path data-col d={barraV(x(s.dia)!, y(s.leitos), x.bandwidth(), y(0) - y(s.leitos), 4)} fill={s.leitos === pico ? COR.base : 'var(--accent)'} opacity={s.leitos === pico ? 1 : 0.55} />
               {(i % (w < 700 ? 5 : 2) === 0) && (
                 <text x={x(s.dia)! + x.bandwidth() / 2} y={h - 8} textAnchor="middle">{s.dia.slice(0, 2)}</text>
               )}
@@ -150,9 +152,11 @@ export function HorasLeito({ dados }: { dados: Bloqueio[] }) {
             <g key={b.n} tabIndex={0} onPointerMove={on} onPointerLeave={tip.esconder} onFocus={on} onBlur={tip.esconder} style={{ outline: 'none' }}>
               <rect x={0} y={yy - 4} width={w} height={bh + 8} fill="transparent" />
               <text x={m.l - 10} y={yy + bh / 2 + 4} textAnchor="end" className="lbl">{b.leito}</text>
-              <path d={barraH(m.l, yy, x(dentro) - m.l - (ex > 0 ? 1 : 0), bh, ex > 0 ? 0 : 4)} fill={indevido ? COR.muted : COR.base} />
-              {ex > 0 && <path d={barraH(x(dentro) + 1, yy, x(b.horas_indisponivel) - x(dentro) - 1, bh, 4)} fill={COR.exc} />}
-              <text x={x(b.horas_indisponivel) + 6} y={yy + bh / 2 + 4} className="val">{horas(b.horas_indisponivel)}</text>
+              <g data-bar>
+                <path d={barraH(m.l, yy, x(dentro) - m.l - (ex > 0 ? 1 : 0), bh, ex > 0 ? 0 : 4)} fill={indevido ? COR.muted : COR.base} />
+                {ex > 0 && <path d={barraH(x(dentro) + 1, yy, x(b.horas_indisponivel) - x(dentro) - 1, bh, 4)} fill={COR.exc} />}
+              </g>
+              <text data-val x={x(b.horas_indisponivel) + 6} y={yy + bh / 2 + 4} className="val">{horas(b.horas_indisponivel)}</text>
             </g>
           );
         })}

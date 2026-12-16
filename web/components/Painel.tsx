@@ -20,6 +20,24 @@ export default function Painel() {
   const k = useMemo(() => calcularKpis(dados), [dados]);
   const sim = useMemo(() => simultaneos(dados), [dados]);
   const extras = useMemo(() => extrasPorTipo(dados), [dados]);
+  const primeiraAba = useRef(true);
+
+  // Troca de aba: o conteúdo novo entra rápido (180 ms, ease-out forte), sem atrasar a leitura.
+  useGSAP(
+    () => {
+      if (primeiraAba.current) { primeiraAba.current = false; return; }
+      const painel = raiz.current?.querySelector('[data-painel]:not([hidden])');
+      if (!painel) return;
+      const mm = gsap.matchMedia();
+      mm.add(MQ.movimento, () => {
+        gsap.fromTo(painel, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.18, ease: 'emilOut', clearProps: 'transform,opacity' });
+      });
+      mm.add(MQ.reduzido, () => {
+        gsap.fromTo(painel, { opacity: 0 }, { opacity: 1, duration: 0.15, clearProps: 'opacity' });
+      });
+    },
+    { dependencies: [aba], scope: raiz },
+  );
 
   // Entrada única ao abrir o painel: título lidera, indicadores seguem em onda, insights só aparecem.
   useGSAP(
@@ -27,7 +45,7 @@ export default function Painel() {
       prepararGsap();
       const mm = gsap.matchMedia();
       mm.add(MQ.movimento, () => {
-        const tl = gsap.timeline({ defaults: { ease: 'emilOut' } });
+        const tl = gsap.timeline({ defaults: { ease: 'emilOut' }, onComplete: () => raiz.current?.classList.add('pronto') });
         tl.from('[data-anim="lead"]', { opacity: 0, y: 12, duration: 0.6 })
           .from('[data-anim="sub"]', { opacity: 0, y: 8, duration: 0.5 }, 0.08)
           .from('[data-anim="logos"]', { opacity: 0, duration: 0.4 }, 0)
@@ -43,7 +61,7 @@ export default function Painel() {
         });
       });
       mm.add(MQ.reduzido, () => {
-        gsap.from('[data-anim]', { opacity: 0, duration: 0.2 });
+        gsap.from('[data-anim]', { opacity: 0, duration: 0.2, onComplete: () => raiz.current?.classList.add('pronto') });
       });
     },
     { scope: raiz },
@@ -68,15 +86,14 @@ export default function Painel() {
         <p className="muted" data-anim="sub">Disponibilidade de leitos · Manutenção · {HOSPITAIS[0].nome} e {HOSPITAIS[1].nome}</p>
         <h1 data-anim="lead">Bloqueios de leitos para manutenção em {PERIODO.rotulo.toLowerCase()}</h1>
         <p className="lead" data-anim="sub">
-            Os <b>{k.total}</b> bloqueios confirmados deixaram leitos indisponíveis por <b>{horas(k.horas)} h</b>. A UTI teve{' '}
-            <b>{pct(k.utiPctN)}</b> dos bloqueios, mas <b>{pct(k.utiPctH)}</b> das horas e <b>{pct(k.utiPctExc)}</b> das horas além do prazo. Em <b>{k.aprovN} de {k.aprovBase}</b> bloqueios com serviço registrado, a manutenção aproveitou o leito parado para resolver outras <b>{k.extrasN}</b> demandas.
+            Os <b>{k.total}</b> bloqueios confirmados deixaram leitos indisponíveis por <b>{horas(k.horas)} h</b>. Em <b>{k.aprovN} de {k.aprovBase}</b> bloqueios com serviço registrado, a manutenção aproveitou o leito parado para resolver outras <b>{k.extrasN}</b> demandas.
         </p>
       </section>
 
       <Abas aba={aba} setAba={setAba} />
 
       <>
-          <div className="section" hidden={aba !== 'Visão executiva'}>
+          <div className="section" data-painel hidden={aba !== 'Visão executiva'}>
             <Tiles k={k} />
             <Aproveitamento k={k} dados={dados} extras={extras} />
             <Insights k={k} dados={dados} />
@@ -94,7 +111,7 @@ export default function Painel() {
             </div>
           </div>
 
-          <div className="section" hidden={aba !== 'Linha do tempo'}>
+          <div className="section" data-painel hidden={aba !== 'Linha do tempo'}>
             <div className="card">
               <h2>Linha do tempo dos bloqueios</h2>
               <p className="muted">Do bloqueio à liberação. Em vermelho, o tempo além do prazo limite. A linha tracejada marca o fim do mês.</p>
@@ -108,7 +125,7 @@ export default function Painel() {
             </div>
           </div>
 
-          <div className="section" hidden={aba !== 'Detalhamento'}>
+          <div className="section" data-painel hidden={aba !== 'Detalhamento'}>
             <div className="card">
               <h2>Horas indisponíveis por leito</h2>
               <p className="muted">Quatro leitos somam {pct(k.top4Pct)} das horas.</p>
@@ -121,7 +138,7 @@ export default function Painel() {
             </div>
           </div>
 
-          <div className="section" hidden={aba !== 'GAPS e plano de ação'}>
+          <div className="section" data-painel hidden={aba !== 'GAPS e plano de ação'}>
             <div className="card">
               <h2>GAPS encontrados</h2>
               <TabelaGaps gaps={GAPS} />
@@ -132,7 +149,7 @@ export default function Painel() {
             </div>
           </div>
 
-          <div className="section" hidden={aba !== 'Próximos passos'}>
+          <div className="section" data-painel hidden={aba !== 'Próximos passos'}>
             <div className="card">
               <h2>Decisões pedidas à gestão</h2>
               <ol className="steps">
@@ -193,8 +210,8 @@ function Tiles({ k }: { k: ReturnType<typeof calcularKpis> }) {
     { l: 'Horas indisponíveis', v: k.horas, casas: 1, s: 'h', d: `${k.total} bloqueios confirmados` },
     { l: 'Média por bloqueio', v: k.mediaH, casas: 1, s: 'h', d: `UTI ${horas(k.utiMediaH)} h · internação ${horas(k.intMediaH)} h` },
     { l: 'Entregas no prazo', v: k.pctPrazo * 100, casas: 0, s: '%', d: `${k.noPrazo} de ${k.comPrazo} com prazo informado` },
-    { l: 'Horas além do prazo', v: k.horasExc, casas: 1, s: 'h', d: `${pct(k.utiPctExc)} delas na UTI`, alerta: true },
-    { l: 'Horas da UTI', v: k.utiHoras, casas: 1, s: 'h', d: `${pct(k.utiPctH)} das horas com ${k.utiN} bloqueios` },
+    { l: 'Horas além do prazo', v: k.horasExc, casas: 1, s: 'h', d: `${k.comPrazo - k.noPrazo} entregas passaram do prazo limite`, alerta: true },
+    { l: 'Horas da UTI', v: k.utiHoras, casas: 1, s: 'h', d: `${k.utiN} bloqueios de UTI` },
     { l: 'Bloqueios aproveitados', v: k.aprovPct * 100, casas: 0, s: '%', d: `${k.aprovN} de ${k.aprovBase} resolveram ${k.extrasN} demandas extras` },
     { l: 'Registro completo', v: k.regCompletoPct * 100, casas: 0, s: '%', d: 'motivo e serviços descritos na entrega' },
   ];

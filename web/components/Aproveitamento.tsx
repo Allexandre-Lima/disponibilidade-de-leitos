@@ -26,8 +26,8 @@ export function Aproveitamento({ k, dados, extras }: { k: Kpis; dados: Bloqueio[
             {extras.map((e) => (
               <div className="hbar" key={e.tipo} title={e.leitos.join(', ')}>
                 <span className="hl">{e.tipo}</span>
-                <span className="ht"><i style={{ width: `${(e.n / maxN) * 100}%` }} /></span>
-                <span className="hv">{e.n}</span>
+                <span className="ht"><i data-bar style={{ width: `${(e.n / maxN) * 100}%` }} /></span>
+                <span className="hv" data-val>{e.n}</span>
               </div>
             ))}
           </div>
