@@ -10,8 +10,7 @@ interface Extra { tipo: string; n: number; leitos: string[] }
 export function Aproveitamento({ k, dados, extras }: { k: Kpis; dados: Bloqueio[]; extras: Extra[] }) {
   const reveal = useReveal<HTMLDivElement>();
   const maxN = Math.max(...extras.map((e) => e.n), 1);
-  const linhas = dados.filter((b) => b.aproveitamento !== 'Não se aplica');
-  const semRegistro = dados.filter((b) => b.aproveitamento === 'Sem registro').map((b) => b.leito);
+  const linhas = dados.filter((b) => b.aproveitamento === 'Sim');
   return (
     <div className="card aprov">
       <h2>Aproveitamento dos bloqueios</h2>
@@ -43,9 +42,7 @@ export function Aproveitamento({ k, dados, extras }: { k: Kpis; dados: Bloqueio[
                     <td style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>{b.leito}</td>
                     <td style={{ minWidth: 180 }}>{b.motivo}</td>
                     <td>
-                      {b.aproveitamento === 'Sim'
-                        ? b.demandas_extras.map((t) => <span className="pill ok tag" key={t}>{t}</span>)
-                        : <span className="mut">{b.aproveitamento === 'Não' ? 'Só o motivo do pedido' : 'Serviços não registrados'}</span>}
+                      {b.demandas_extras.map((t) => <span className="pill ok tag" key={t}>{t}</span>)}
                     </td>
                   </tr>
                 ))}
@@ -55,7 +52,7 @@ export function Aproveitamento({ k, dados, extras }: { k: Kpis; dados: Bloqueio[
         </div>
       </div>
       <p className="muted nota">
-        Critério: serviço citado na mensagem de liberação que não fazia parte do motivo do pedido. {semRegistro.join(' e ')} não entram no cálculo por não terem os serviços registrados.
+        Critério: serviço citado na mensagem de liberação que não fazia parte do motivo do pedido.
       </p>
     </div>
   );
