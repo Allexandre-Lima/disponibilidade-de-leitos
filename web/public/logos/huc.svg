@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110" role="img" aria-label="Hospital Universitário Cajuru · Grupo Marista">
+  <style>.t{fill:#111}.s{fill:#6b6e70}.r{stroke:#9a9c9e}@media (prefers-color-scheme:dark){.t{fill:#f2f2f2}.s{fill:#b9bcbf}.r{stroke:#5b5f63}}</style>
+  <path d="M34 6h30v26h26v30H64v26H34V62H8V32h26z" fill="#ED1D24"/>
+  <path d="M24 40l25 9 25-9v22l-25 9-25-9z" fill="#fff"/>
+  <path d="M49 49v22" stroke="#ED1D24" stroke-width="3"/>
+  <path d="M30 34l19 7 19-7" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <text class="t" x="104" y="24" font-family="Helvetica, Arial, sans-serif" font-size="18">Hospital</text>
+  <text class="t" x="104" y="46" font-family="Helvetica, Arial, sans-serif" font-size="18">Universitário</text>
+  <text class="t" x="104" y="74" font-family="Helvetica, Arial, sans-serif" font-size="29" font-weight="700">CAJURU</text>
+  <line class="r" x1="104" y1="84" x2="290" y2="84" stroke-width="1"/>
+  <text class="s" x="150" y="102" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="0.5">GRUPO MARISTA</text>
+</svg>

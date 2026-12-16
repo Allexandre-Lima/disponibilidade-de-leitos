@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 100" role="img" aria-label="Hospital São Marcelino Champagnat · Grupo Marista">
+  <style>.t{fill:#111}.s{fill:#6b6e70}.r{stroke:#9a9c9e}@media (prefers-color-scheme:dark){.t{fill:#f2f2f2}.s{fill:#b9bcbf}.r{stroke:#5b5f63}}</style>
+  <path d="M8 24c0-8 6-14 14-14h46c14 0 24 10 24 22v18c0 14-10 24-24 24H22c-8 0-14-6-14-14z" fill="#EC1C29"/>
+  <path d="M14 46h18l6-12 9 26 8-34 7 26 5-6h20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="t" x="106" y="26" font-family="Helvetica, Arial, sans-serif" font-size="17">Hospital</text>
+  <text class="t" x="106" y="48" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">SÃO MARCELINO</text>
+  <text class="t" x="106" y="70" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700">CHAMPAGNAT</text>
+  <line class="r" x1="106" y1="78" x2="300" y2="78" stroke-width="1"/>
+  <text class="s" x="156" y="95" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="0.5">GRUPO MARISTA</text>
+</svg>
