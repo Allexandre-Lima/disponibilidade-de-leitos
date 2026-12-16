@@ -27,6 +27,11 @@ export function Insights({ k, dados }: { k: Kpis; dados: Bloqueio[] }) {
       d: 'dividir reformas longas em etapas menores, em especial na UTI.',
     },
     {
+      t: 'O leito parado é aproveitado',
+      p: <>Em <b>{k.aprovN} de {k.aprovBase}</b> bloqueios com serviço registrado, a manutenção resolveu <b>{k.extrasN}</b> demandas além do motivo do pedido, sem abrir novos bloqueios. Ar-condicionado e elétrica lideram.</>,
+      d: 'manter a vistoria completa no bloqueio e listar as pendências do leito no pedido, para planejar o aproveitamento em vez de descobri-lo.',
+    },
+    {
       t: 'Serviço feito precisa de evidência',
       p: <>Só <b>{pct(k.regCompletoPct)}</b> das entregas trazem motivo e serviços descritos. As demais cobrem <b>{pct(k.regIncompletoPctH)}</b> das horas.</>,
       d: 'liberação só com checklist de serviços, causa tratada e foto, registrados no mesmo lugar.',

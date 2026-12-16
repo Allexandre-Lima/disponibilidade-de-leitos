@@ -1,27 +1,25 @@
 'use client';
 import { useMemo, useRef, useState, useLayoutEffect } from 'react';
 import { BLOQUEIOS, EMPRESA, GAPS, HOSPITAIS, PERIODO, PLANO } from '@/lib/data';
-import { calcularKpis, agrupar, simultaneos } from '@/lib/metrics';
+import { calcularKpis, agrupar, simultaneos, extrasPorTipo } from '@/lib/metrics';
 import { horas, inteiro, pct } from '@/lib/format';
-import type { HospitalId } from '@/lib/types';
 import { gsap, useGSAP, MQ, prepararGsap } from '@/lib/motion';
 import Logo from './Logo';
 import { Gantt, HorasLeito, Legenda, Simultaneos, CORES } from './Charts';
 import { Insights } from './Insights';
 import { TabelaBloqueios, TabelaGrupos, TabelaGaps, TabelaPlano } from './Tabelas';
+import { Aproveitamento } from './Aproveitamento';
 
 const ABAS = ['Visão executiva', 'Linha do tempo', 'Detalhamento', 'GAPS e plano de ação', 'Próximos passos'] as const;
 type Aba = (typeof ABAS)[number];
 
 export default function Painel() {
   const raiz = useRef<HTMLDivElement>(null);
-  const [hosp, setHosp] = useState<HospitalId>('HMC');
   const [aba, setAba] = useState<Aba>('Visão executiva');
-  const dados = useMemo(() => BLOQUEIOS.filter((b) => b.hospital === hosp), [hosp]);
+  const dados = BLOQUEIOS;
   const k = useMemo(() => calcularKpis(dados), [dados]);
   const sim = useMemo(() => simultaneos(dados), [dados]);
-  const hospital = HOSPITAIS.find((h) => h.id === hosp)!;
-  const vazio = dados.length === 0;
+  const extras = useMemo(() => extrasPorTipo(dados), [dados]);
 
   // Entrada única ao abrir o painel: título lidera, indicadores seguem em onda, insights só aparecem.
   useGSAP(
@@ -61,38 +59,26 @@ export default function Painel() {
           <Logo src={EMPRESA.logo} sigla={EMPRESA.sigla} nome={EMPRESA.nome} />
         </div>
         <div className="controls">
-          <div className="seg" role="group" aria-label="Hospital">
-            {HOSPITAIS.map((h) => (
-              <button key={h.id} aria-pressed={hosp === h.id} onClick={() => setHosp(h.id)}>{h.sigla}</button>
-            ))}
-          </div>
           <span className="periodo">{PERIODO.rotulo}</span>
           <button className="btn" onClick={() => window.print()}>Imprimir</button>
         </div>
       </header>
 
       <section>
-        <p className="muted" data-anim="sub">Disponibilidade de leitos · Manutenção · {hospital.nome}</p>
+        <p className="muted" data-anim="sub">Disponibilidade de leitos · Manutenção · {HOSPITAIS[0].nome} e {HOSPITAIS[1].nome}</p>
         <h1 data-anim="lead">Bloqueios de leitos para manutenção em {PERIODO.rotulo.toLowerCase()}</h1>
-        {!vazio && (
-          <p className="lead" data-anim="sub">
+        <p className="lead" data-anim="sub">
             Os <b>{k.total}</b> bloqueios confirmados deixaram leitos indisponíveis por <b>{horas(k.horas)} h</b>. A UTI teve{' '}
-            <b>{pct(k.utiPctN)}</b> dos bloqueios, mas <b>{pct(k.utiPctH)}</b> das horas e <b>{pct(k.utiPctExc)}</b> das horas além do prazo.
-          </p>
-        )}
+            <b>{pct(k.utiPctN)}</b> dos bloqueios, mas <b>{pct(k.utiPctH)}</b> das horas e <b>{pct(k.utiPctExc)}</b> das horas além do prazo. Em <b>{k.aprovN} de {k.aprovBase}</b> bloqueios com serviço registrado, a manutenção aproveitou o leito parado para resolver outras <b>{k.extrasN}</b> demandas.
+        </p>
       </section>
 
       <Abas aba={aba} setAba={setAba} />
 
-      {vazio ? (
-        <div className="card empty">
-          <h2>Sem bloqueios registrados para o {hospital.sigla} em {PERIODO.rotulo.toLowerCase()}</h2>
-          <p>Os indicadores aparecem aqui assim que os bloqueios do {hospital.nome} forem lançados na base.</p>
-        </div>
-      ) : (
-        <>
+      <>
           <div className="section" hidden={aba !== 'Visão executiva'}>
             <Tiles k={k} />
+            <Aproveitamento k={k} dados={dados} extras={extras} />
             <Insights k={k} dados={dados} />
             <div className="grid-2">
               <div className="card">
@@ -168,11 +154,10 @@ export default function Painel() {
               </ul>
             </div>
           </div>
-        </>
-      )}
+      </>
 
       <footer>
-        Fonte: grupo &quot;Bloqueio Quartos HMC&quot; (NIR, manutenção e higiene). Horas em horas corridas. Elaborado por {EMPRESA.nome}.
+        Fonte: grupo &quot;Bloqueio Quartos HMC&quot; (NIR do HMC e do HUC, manutenção e higiene). Horas em horas corridas. Elaborado por {EMPRESA.nome}.
       </footer>
     </div>
   );
@@ -210,6 +195,7 @@ function Tiles({ k }: { k: ReturnType<typeof calcularKpis> }) {
     { l: 'Entregas no prazo', v: k.pctPrazo * 100, casas: 0, s: '%', d: `${k.noPrazo} de ${k.comPrazo} com prazo informado` },
     { l: 'Horas além do prazo', v: k.horasExc, casas: 1, s: 'h', d: `${pct(k.utiPctExc)} delas na UTI`, alerta: true },
     { l: 'Horas da UTI', v: k.utiHoras, casas: 1, s: 'h', d: `${pct(k.utiPctH)} das horas com ${k.utiN} bloqueios` },
+    { l: 'Bloqueios aproveitados', v: k.aprovPct * 100, casas: 0, s: '%', d: `${k.aprovN} de ${k.aprovBase} resolveram ${k.extrasN} demandas extras` },
     { l: 'Registro completo', v: k.regCompletoPct * 100, casas: 0, s: '%', d: 'motivo e serviços descritos na entrega' },
   ];
   return (

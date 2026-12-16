@@ -2,11 +2,11 @@
 
 Painel de bloqueios de leitos para manutenção do Hospital São Marcelino Champagnat (HMC) e do Hospital Universitário Cajuru (HUC), elaborado pela Veman engenharia e manutenção.
 
-Base atual: 16 bloqueios confirmados no HMC em novembro/2026 (1.681,2 h indisponíveis). O HUC aparece no filtro e mostra os indicadores assim que os bloqueios dele forem lançados em `data/`.
+Base atual: 16 bloqueios confirmados em novembro/2026 no grupo de bloqueios compartilhado pelos NIR do HMC e do HUC (1.681,2 h indisponíveis).
 
 ## Telas
 
-- **Visão executiva**: indicadores em horas, sete insights com a decisão recomendada, horas por área e por tipo.
+- **Visão executiva**: indicadores em horas, aproveitamento dos bloqueios (demandas extras resolvidas com o leito parado), oito insights com a decisão recomendada, horas por área e por tipo.
 - **Linha do tempo**: bloqueio a bloqueio (tempo além do prazo em vermelho) e leitos bloqueados por dia.
 - **Detalhamento**: horas por leito e tabela completa com busca e filtro de área.
 - **GAPS e plano de ação**: 10 GAPS e o plano 5W2H.

@@ -21,6 +21,8 @@ export interface Bloqueio {
   status_entrega: string;
   registro: 'Completo' | 'Parcial' | 'Ausente' | 'Não se aplica';
   analise: string;
+  demandas_extras: string[];
+  aproveitamento: 'Sim' | 'Não' | 'Sem registro' | 'Não se aplica';
   hospital?: HospitalId;
 }
 

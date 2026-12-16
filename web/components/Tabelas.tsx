@@ -49,7 +49,7 @@ export function TabelaBloqueios({ dados }: { dados: Bloqueio[] }) {
           <thead>
             <tr>
               <th className="num">#</th><th>Leito</th><th>Área</th><th>Tipo</th><th>Motivo</th><th>Bloqueio</th><th>Liberação</th>
-              <th className="num">Horas</th><th>Prazo limite</th><th className="num">Além do prazo (h)</th><th>Prazo</th><th>Serviços</th><th>Entrega</th><th>Registro</th><th>Análise</th>
+              <th className="num">Horas</th><th>Prazo limite</th><th className="num">Além do prazo (h)</th><th>Prazo</th><th>Serviços</th><th>Demandas extras</th><th>Entrega</th><th>Registro</th><th>Análise</th>
             </tr>
           </thead>
           <tbody>
@@ -67,13 +67,14 @@ export function TabelaBloqueios({ dados }: { dados: Bloqueio[] }) {
                 <td className="num">{b.horas_excedentes ? horas(b.horas_excedentes) : '—'}</td>
                 <td><span className={`pill ${classePrazo(b.no_prazo)}`}>{rotuloPrazo(b.no_prazo)}</span></td>
                 <td style={{ minWidth: 200 }}>{b.servicos}</td>
+                <td style={{ minWidth: 180 }}>{b.demandas_extras.length ? b.demandas_extras.join('; ') : b.aproveitamento === 'Não' ? 'Nenhuma' : '—'}</td>
                 <td><span className={`pill ${classeStatus(b.status_entrega)}`}>{b.status_entrega}</span></td>
                 <td>{b.registro}</td>
                 <td style={{ minWidth: 280 }}>{b.analise}</td>
               </tr>
             ))}
             {linhas.length === 0 && (
-              <tr><td colSpan={15} className="empty">Nenhum bloqueio encontrado com esse filtro.</td></tr>
+              <tr><td colSpan={16} className="empty">Nenhum bloqueio encontrado com esse filtro.</td></tr>
             )}
           </tbody>
         </table>

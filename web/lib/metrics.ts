@@ -30,6 +30,11 @@ export interface Kpis {
   indevidoH: number;
   parcialH: number;
   concluidos: number;
+  aprovN: number;
+  aprovBase: number;
+  aprovPct: number;
+  aprovHoras: number;
+  extrasN: number;
 }
 
 export function calcularKpis(bs: Bloqueio[]): Kpis {
@@ -71,6 +76,11 @@ export function calcularKpis(bs: Bloqueio[]): Kpis {
     indevidoH: r1(sum(bs.filter((b) => b.status_entrega === 'Bloqueio indevido'), h)),
     parcialH: r1(sum(bs.filter((b) => b.status_entrega.startsWith('Parcial')), h)),
     concluidos: bs.filter((b) => b.status_entrega === 'Concluído').length,
+    aprovN: bs.filter((b) => b.aproveitamento === 'Sim').length,
+    aprovBase: bs.filter((b) => b.aproveitamento === 'Sim' || b.aproveitamento === 'Não').length,
+    aprovPct: safe(bs.filter((b) => b.aproveitamento === 'Sim').length, bs.filter((b) => b.aproveitamento === 'Sim' || b.aproveitamento === 'Não').length),
+    aprovHoras: r1(sum(bs.filter((b) => b.aproveitamento === 'Sim'), h)),
+    extrasN: sum(bs, (b) => b.demandas_extras.length),
   };
 }
 
@@ -99,4 +109,12 @@ export function simultaneos(bs: Bloqueio[], ano = 2026, mes = 10) {
   }
   const pico = max(out, (o) => o.leitos) ?? 0;
   return { serie: out, pico, diaPico: out.find((o) => o.leitos === pico)?.dia ?? '—', media: r1(mean(out, (o) => o.leitos) ?? 0) };
+}
+
+/** Serviços extras (além do motivo do bloqueio) agrupados por tipo. */
+export function extrasPorTipo(bs: Bloqueio[]) {
+  const norm = (t: string) => (t.startsWith('Ar-condicionado') ? 'Ar-condicionado' : t.startsWith('Pressão negativa') ? 'Pressão negativa' : t);
+  const m = new Map<string, string[]>();
+  bs.forEach((b) => b.demandas_extras.forEach((t) => m.set(norm(t), [...(m.get(norm(t)) ?? []), b.leito])));
+  return [...m.entries()].map(([tipo, leitos]) => ({ tipo, n: leitos.length, leitos })).sort((a, b) => b.n - a.n || a.tipo.localeCompare(b.tipo));
 }

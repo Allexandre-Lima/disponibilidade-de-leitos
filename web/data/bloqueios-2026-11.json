@@ -18,7 +18,12 @@
   "servicos": "Civil; pressão negativa; elétrica; ar-condicionado",
   "status_entrega": "Concluído",
   "registro": "Completo",
-  "analise": "Escopo ampliado em 03/11 com a pressão negativa e prazo revisado para 06/11, cumprido."
+  "analise": "Escopo ampliado em 03/11 com a pressão negativa e prazo revisado para 06/11, cumprido.",
+  "demandas_extras": [
+   "Pressão negativa (incluída em 03/11)",
+   "Ar-condicionado"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 2,
@@ -39,7 +44,9 @@
   "servicos": "Não registrado",
   "status_entrega": "Concluído",
   "registro": "Ausente",
-  "analise": "Bloqueio e liberação confirmados, mas sem motivo, prazo nem serviços registrados. Possível troca de número com o Box 13."
+  "analise": "Bloqueio e liberação confirmados, mas sem motivo, prazo nem serviços registrados. Possível troca de número com o Box 13.",
+  "demandas_extras": [],
+  "aproveitamento": "Sem registro"
  },
  {
   "n": 3,
@@ -60,7 +67,12 @@
   "servicos": "Ar-condicionado; elétrica; civil; pintura",
   "status_entrega": "Concluído",
   "registro": "Completo",
-  "analise": "Data de bloqueio citada como 08/10 (tratada como 08/11, 08h). Em 13/11 a vistoria registrou suspeita de novo vazamento para o refeitório."
+  "analise": "Data de bloqueio citada como 08/10 (tratada como 08/11, 08h). Em 13/11 a vistoria registrou suspeita de novo vazamento para o refeitório.",
+  "demandas_extras": [
+   "Ar-condicionado",
+   "Elétrica"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 4,
@@ -81,7 +93,14 @@
   "servicos": "Pressão negativa; ar-condicionado; pintura; civil; elétrica",
   "status_entrega": "Concluído",
   "registro": "Completo",
-  "analise": "Pedido reforçado 3 vezes até o bloqueio. Previsto para 11/11, entregue em 12/11."
+  "analise": "Pedido reforçado 3 vezes até o bloqueio. Previsto para 11/11, entregue em 12/11.",
+  "demandas_extras": [
+   "Ar-condicionado",
+   "Pintura",
+   "Civil",
+   "Elétrica"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 5,
@@ -102,7 +121,12 @@
   "servicos": "Civil; elétrica; ar-condicionado",
   "status_entrega": "Concluído",
   "registro": "Completo",
-  "analise": "Bloqueado no mesmo dia do pedido. Prazo dependia da abertura do forro e não foi informado."
+  "analise": "Bloqueado no mesmo dia do pedido. Prazo dependia da abertura do forro e não foi informado.",
+  "demandas_extras": [
+   "Elétrica",
+   "Ar-condicionado"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 6,
@@ -123,7 +147,11 @@
   "servicos": "Pintura; ar-condicionado corretivo; elétrica",
   "status_entrega": "Concluído",
   "registro": "Parcial",
-  "analise": "Entregue dentro de 7 dias úteis, mas o grupo recebeu três previsões diferentes (21/11, 26/11 e entrega em 24/11). Banheiro, teto e infiltração não constam no relato de entrega."
+  "analise": "Entregue dentro de 7 dias úteis, mas o grupo recebeu três previsões diferentes (21/11, 26/11 e entrega em 24/11). Banheiro, teto e infiltração não constam no relato de entrega.",
+  "demandas_extras": [
+   "Ar-condicionado corretivo"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 7,
@@ -144,7 +172,9 @@
   "servicos": "Desentupimento",
   "status_entrega": "Concluído",
   "registro": "Completo",
-  "analise": "Resolvido em 5,5 h. O problema já havia voltado após um atendimento sem bloqueio."
+  "analise": "Resolvido em 5,5 h. O problema já havia voltado após um atendimento sem bloqueio.",
+  "demandas_extras": [],
+  "aproveitamento": "Não"
  },
  {
   "n": 8,
@@ -165,7 +195,11 @@
   "servicos": "Civil; ar-condicionado; elétrica",
   "status_entrega": "Concluído",
   "registro": "Parcial",
-  "analise": "Pedido original de 25/05/2026, adiado para depois do 915. Entregue em 3 dos 7 dias úteis, mas às 13:41 a manutenção pediu complemento com paciente já destinado."
+  "analise": "Pedido original de 25/05/2026, adiado para depois do 915. Entregue em 3 dos 7 dias úteis, mas às 13:41 a manutenção pediu complemento com paciente já destinado.",
+  "demandas_extras": [
+   "Ar-condicionado"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 9,
@@ -186,7 +220,11 @@
   "servicos": "Civil; ar-condicionado; elétrica",
   "status_entrega": "Concluído",
   "registro": "Parcial",
-  "analise": "Segundo leito do quarto 917, com o mesmo bloqueio."
+  "analise": "Segundo leito do quarto 917, com o mesmo bloqueio.",
+  "demandas_extras": [
+   "Ar-condicionado"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 10,
@@ -207,7 +245,13 @@
   "servicos": "Troca de piso; pintura; elétrica",
   "status_entrega": "Concluído",
   "registro": "Parcial",
-  "analise": "Pedido citou o Box 6 por engano. Prazo de 3 dias úteis informado só em 22/11. O relato de entrega não cita o reparo de gases, motivo do bloqueio."
+  "analise": "Pedido citou o Box 6 por engano. Prazo de 3 dias úteis informado só em 22/11. O relato de entrega não cita o reparo de gases, motivo do bloqueio.",
+  "demandas_extras": [
+   "Troca de piso",
+   "Pintura",
+   "Elétrica"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 11,
@@ -228,7 +272,13 @@
   "servicos": "Pintura; correção de vazamentos; ar-condicionado; elétrica",
   "status_entrega": "Concluído",
   "registro": "Parcial",
-  "analise": "Previsto para 30/11, entregue em 01/12 à tarde, dia com 13 reservas de UTI no mapa cirúrgico. A troca de azulejos não consta no relato."
+  "analise": "Previsto para 30/11, entregue em 01/12 à tarde, dia com 13 reservas de UTI no mapa cirúrgico. A troca de azulejos não consta no relato.",
+  "demandas_extras": [
+   "Correção de vazamentos",
+   "Ar-condicionado",
+   "Elétrica"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 12,
@@ -249,7 +299,9 @@
   "servicos": "Não registrado",
   "status_entrega": "Concluído",
   "registro": "Ausente",
-  "analise": "Entregue no prazo de 2 dias úteis. Os serviços feitos não foram registrados."
+  "analise": "Entregue no prazo de 2 dias úteis. Os serviços feitos não foram registrados.",
+  "demandas_extras": [],
+  "aproveitamento": "Sem registro"
  },
  {
   "n": 13,
@@ -270,7 +322,9 @@
   "servicos": "Civil; pintura",
   "status_entrega": "Concluído",
   "registro": "Completo",
-  "analise": "Entregue 2 dias úteis antes do prazo. O bloqueio foi adiado por 2 pacientes premium."
+  "analise": "Entregue 2 dias úteis antes do prazo. O bloqueio foi adiado por 2 pacientes premium.",
+  "demandas_extras": [],
+  "aproveitamento": "Não"
  },
  {
   "n": 14,
@@ -291,7 +345,11 @@
   "servicos": "Civil; pintura; cortina",
   "status_entrega": "Concluído",
   "registro": "Completo",
-  "analise": "Liberado às 11h, mas o NIR manteve o bloqueio até 14:34 pela cortina, já ajustada em 12/11."
+  "analise": "Liberado às 11h, mas o NIR manteve o bloqueio até 14:34 pela cortina, já ajustada em 12/11.",
+  "demandas_extras": [
+   "Ajuste de janela e persianas"
+  ],
+  "aproveitamento": "Sim"
  },
  {
   "n": 15,
@@ -312,7 +370,9 @@
   "servicos": "Nenhum (não havia demanda)",
   "status_entrega": "Bloqueio indevido",
   "registro": "Não se aplica",
-  "analise": "A manutenção já tinha sido entregue em 24/11. Bloqueio feito por engano, sem pedido da manutenção."
+  "analise": "A manutenção já tinha sido entregue em 24/11. Bloqueio feito por engano, sem pedido da manutenção.",
+  "demandas_extras": [],
+  "aproveitamento": "Não se aplica"
  },
  {
   "n": 16,
@@ -333,6 +393,12 @@
   "servicos": "Pintura; tomada; outras manutenções",
   "status_entrega": "Parcial: aguardando peça",
   "registro": "Completo",
-  "analise": "Peça da pressão negativa é feita sob medida e não havia em Curitiba. Liberado em 04/12 só para pacientes sem isolamento. Nova intervenção em 07/12 sem autorização."
+  "analise": "Peça da pressão negativa é feita sob medida e não havia em Curitiba. Liberado em 04/12 só para pacientes sem isolamento. Nova intervenção em 07/12 sem autorização.",
+  "demandas_extras": [
+   "Pintura",
+   "Tomada",
+   "Outras manutenções"
+  ],
+  "aproveitamento": "Sim"
  }
 ]

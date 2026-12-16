@@ -55,9 +55,9 @@ h3 { font-size: 15px; font-weight: 600; }
 .lead { font-size: 16px; color: var(--fg-2); max-width: 78ch; margin: 10px 0 0; }
 .lead b { color: var(--fg); font-variant-numeric: tabular-nums; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-.grid-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.grid-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .tile .l { font-size: 12.5px; color: var(--fg-3); }
-.tile .v { font-family: var(--serif); font-size: 34px; line-height: 1.1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tile .v { font-family: var(--serif); font-size: 30px; line-height: 1.1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tile .v small { font-family: var(--font); font-size: 14px; color: var(--fg-3); margin-left: 4px; }
 .tile.alert .v { color: var(--critical); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
@@ -135,3 +135,14 @@ footer { color: var(--fg-3); font-size: 12px; border-top: 1px solid var(--line);
 @media (prefers-reduced-motion: reduce) { .tabs .ink { transition: none; } }
 [hidden] { display: none !important; }
 .logo img { height: 52px; }
+.aprov-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; margin-top: 16px; }
+@media (max-width: 900px) { .aprov-grid { grid-template-columns: minmax(0, 1fr); } }
+.sub { font-size: 13px; color: var(--fg-2); font-weight: 600; margin-bottom: 10px; }
+.hbars { display: flex; flex-direction: column; gap: 8px; }
+.hbar { display: grid; grid-template-columns: 180px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 13px; }
+.hbar .hl { color: var(--fg-2); text-align: right; }
+.hbar .ht { height: 16px; }
+.hbar .ht i { display: block; height: 100%; background: var(--ok); border-radius: 0 4px 4px 0; }
+.hbar .hv { font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.tag { margin: 0 4px 4px 0; }
+.nota { margin-top: 12px; font-size: 12.5px; }
